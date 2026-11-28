@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const BASE = "https://theheroesagency.org";
+const BASE = "https://www.theheroesagency.org";
 
 // Derive URLs from each route file's explicit staticData.sitemap decision.
 const sources = import.meta.glob("./*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;

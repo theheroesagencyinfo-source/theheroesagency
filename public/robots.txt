@@ -21,4 +21,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://theheroesagency.org/sitemap.xml
+Sitemap: https://www.theheroesagency.org/sitemap.xml

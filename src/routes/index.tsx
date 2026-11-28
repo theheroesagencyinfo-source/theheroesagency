@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "TheHeroes Agency · Digital growth for nonfiction authors" },
       { name: "description", content: "Author platform development, author branding and email marketing for nonfiction authors. Build your presence, connect with readers and create more opportunities." },
-      { property: "og:title", content: "TheHeroes Agency · Author Studio" },
+      { property: "og:title", content: "TheHeroes Agency · Digital Growth for Nonfiction Authors" },
       { property: "og:description", content: "Helping nonfiction authors build their presence, connect with readers and create more opportunities around their work." },
       { property: "og:image", content: assetSrc(heroLibrary) }, { name: "twitter:image", content: assetSrc(heroLibrary) },
     { property: "og:type", content: "website" },

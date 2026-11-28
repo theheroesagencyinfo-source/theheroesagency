@@ -12,7 +12,7 @@ export const Route = createFileRoute("/blog")({
       { property: "og:title", content: "Author website and email marketing guides · TheHeroes Agency" },
       { property: "og:description", content: "Clear, practical guidance for building your nonfiction author platform." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://theheroesagency.lovable.app/blog" },
+      { property: "og:url", content: "https://www.theheroesagency.org/blog" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
