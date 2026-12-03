@@ -20,3 +20,5 @@
 - [x] Find search opportunities for nonfiction authors seeking a professional website
 - [x] Strengthen search-focused content and internal links toward website enquiries
 - [x] Verify indexing files, new pages and enquiry links on desktop and mobile
+- [ ] Add social media management to services 02 and 03 across public copy, metadata and policies
+- [ ] Add a separately quoted social media enquiry option and verify its complete path

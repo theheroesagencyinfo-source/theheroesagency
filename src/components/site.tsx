@@ -46,7 +46,7 @@ export const ANNOUNCEMENT_ITEMS = [
     href: BOOKING_URL,
   },
   {
-    text: "Author platforms, audience engagement and book visibility, with one clear direction.",
+    text: "Author platforms, audience engagement, social media management and book visibility, with one clear direction.",
     cta: "View packages",
     href: "/pricing",
   },

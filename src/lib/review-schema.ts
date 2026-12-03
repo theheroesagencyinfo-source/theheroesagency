@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-export const serviceOptions = ["author platform development", "audience growth and engagement", "book visibility and promotion", "website redesign", "newsletter setup", "email marketing setup", "email automation", "book visibility campaigns", "custom package", "not sure yet", "author website", "email funnel", "launch kit"] as const;
-export const currentServiceOptions = serviceOptions.slice(0, 10);
+export const serviceOptions = ["author platform development", "audience growth and engagement", "book visibility and promotion", "website redesign", "newsletter setup", "email marketing setup", "email automation", "social media management", "book visibility campaigns", "custom package", "not sure yet", "author website", "email funnel", "launch kit"] as const;
+export const currentServiceOptions = serviceOptions.slice(0, 11);
 export const budgetOptions = ["under $700", "$700–$1,999", "$2,000–$5,399", "$5,400 or more", "please advise"] as const;
 
 export const reviewSchema = z.object({

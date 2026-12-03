@@ -28,8 +28,8 @@ const beliefs = [
 ];
 const pillars = [
   { title: "Author platform development", text: "We create professional digital platforms that showcase your books, communicate your expertise and give readers and professional contacts a place to connect with you.", icon: PanelsTopLeft },
-  { title: "Audience growth & engagement", text: "We help authors develop direct relationships with their audiences through newsletter integration, email marketing, automated welcome sequences and reader engagement strategies.", icon: Mail },
-  { title: "Book visibility & promotion", text: "We develop digital strategies and promotional campaigns that help authors improve their online visibility and create relevant opportunities for their publications.", icon: Megaphone },
+  { title: "Audience growth & engagement", text: "We help authors develop direct relationships through newsletters, email marketing, automated welcome sequences, social media management and reader engagement strategies.", icon: Mail },
+  { title: "Book visibility & promotion", text: "We develop digital strategies, social media campaigns and promotional activity that improve online visibility and create relevant opportunities for your publications.", icon: Megaphone },
 ];
 const approach = [
   ["Understand before we build.", "We take time to understand your work, audience, goals and the opportunities you want to create."],

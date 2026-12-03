@@ -186,7 +186,7 @@ function Home() {
           <div>
             <Eyebrow>Digital growth for nonfiction authors</Eyebrow>
             <h1 data-fx="mask" className="display reveal mt-5 font-serif text-[clamp(46px,7vw,100px)]">A book is only the beginning. <em className="text-primary">We build what comes next.</em></h1>
-            <p className="reveal mt-6 max-w-[500px] leading-relaxed text-muted-foreground sm:text-lg">Helping authors build their presence, connect with readers and create more opportunities around their work. We bring together author platforms, branding, email marketing and book visibility for nonfiction authors, speakers and consultants worldwide.</p>
+            <p className="reveal mt-6 max-w-[500px] leading-relaxed text-muted-foreground sm:text-lg">Helping authors build their presence, connect with readers and create more opportunities around their work. We bring together author platforms, branding, email marketing, social media management and book visibility for nonfiction authors, speakers and consultants worldwide.</p>
             <div className="reveal mt-9 flex flex-wrap items-center gap-6">
               <Button asChild variant="studio" size="studio" className="whitespace-normal"><a href="#review">Request a free website review <span aria-hidden>↓</span></a></Button>
               <Button asChild variant="studioOutline" size="studio" className="whitespace-normal"><a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a 15-minute call</a></Button>
