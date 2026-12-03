@@ -47,8 +47,8 @@ export const websiteArticle: Article = {
       </ul>
     </> },
     { id: "studio-help", title: "How TheHeroes Agency · Author Studio can help", content: <>
-      <p>I build author websites, email funnels, and launch kits for nonfiction authors. The aim is to make your book, expertise, and reader's next step work together, rather than leaving them on disconnected pages.</p>
-      <p>Once your website has a clear direction, the next piece is staying in touch. Read the guide to <Link to="/email-marketing-for-authors">email marketing for authors</Link> for a practical starting point.</p>
+      <p>We build author websites, email funnels, and launch kits for nonfiction authors. The aim is to make your book, expertise, and reader's next step work together, rather than leaving them on disconnected pages.</p>
+      <p>Once your website has a clear direction, the next piece is staying in touch. Read the guide to <Link to="/email-marketing-for-authors">email marketing for authors</Link> for a practical starting point. If you are comparing proposals, use our guide to <Link to="/choose-author-website-designer">choosing an author website designer</Link>.</p>
     </> },
   ],
 };
@@ -96,7 +96,7 @@ export const emailArticle: Article = {
       <p>Use permission-based signup and keep a record of what subscribers agreed to receive. Rules vary by location and audience. The <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener noreferrer">FTC's commercial email guidance</a> and the <a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules" target="_blank" rel="noopener noreferrer">ICO's electronic marketing guidance</a> explain different legal requirements; check the rules that apply to your own list.</p>
     </> },
     { id: "studio-help", title: "How TheHeroes Agency · Author Studio can help", content: <>
-      <p>My <Link to="/services">email marketing for authors</Link> service brings together a reader resource landing page, an email signup form, a five-email welcome sequence, and setup in your email tool.</p>
+      <p>Our <Link to="/services">email marketing for authors</Link> service brings together a reader resource landing page, an email signup form, a five-email welcome sequence, and setup in your email tool.</p>
       <p>We start with your audience, your existing resource, and the next step you want readers to take. The website and email system should tell the same story, with no unsupported promises about sales or client numbers.</p>
     </> },
   ],
@@ -192,6 +192,57 @@ export const aiSearchArticle: Article = {
     </> },
     { id: "studio-help", title: "How TheHeroes Agency can help", content: <>
       <p>Every author website we build includes clear page structure, structured data and AI-friendly settings from day one. Learn what a build costs in our <Link to="/author-website-cost">author website price guide</Link>, or see the <Link to="/services">services</Link> we offer.</p>
+    </> },
+  ],
+};
+
+export const chooseDesignerArticle: Article = {
+  ...articleSummaries[4],
+  answer: "Choose an author website designer who starts with your readers and goals, shows relevant work, provides a written scope and explains ownership, mobile design, SEO foundations, revisions, timing and support. Do not choose on price alone, and avoid anyone who guarantees search rankings or cannot explain what happens after launch.",
+  cta: "Want a clear recommendation for your author website? Tell us about your book, your current site and what you want readers to do next. We will help you identify the right starting point without pressure to choose the largest package.",
+  sections: [
+    { id: "start-with-the-job", title: "Start with the job your website needs to do", content: <>
+      <p>Before comparing designers, write down the main action your website should encourage. That might be buying your book, joining your reader list, asking about consulting or inviting you to speak. One site can support several actions, but each page still needs a clear priority.</p>
+      <p>A simple book website and an authority platform require different amounts of strategy, content and technical setup. Knowing the job first helps you compare like for like instead of choosing the proposal with the longest feature list.</p>
+      <p>Our <Link to="/author-website-design-nonfiction-authors">nonfiction author website guide</Link> explains the pages and reader journeys you may need.</p>
+    </> },
+    { id: "ten-questions", title: "Ten questions to ask an author website designer", content: <>
+      <ol>
+        <li><strong>How will you learn about my readers and goals?</strong> Look for a discovery process, not an immediate jump into colours and templates.</li>
+        <li><strong>Can I see relevant live work?</strong> Open the sites on your phone and check whether their purpose and next steps are clear.</li>
+        <li><strong>What exactly is included?</strong> Ask for pages, design, development, forms, email integration, SEO foundations, revisions and launch checks in writing.</li>
+        <li><strong>Who supplies the words and images?</strong> Agree what you must provide and whether writing or image support costs extra.</li>
+        <li><strong>Will the site work well on a phone?</strong> Mobile layout, readable type, working menus and usable forms should be part of the build, not an optional extra.</li>
+        <li><strong>Who owns the domain, website and accounts?</strong> You should know where everything lives, who can access it and how it can be transferred.</li>
+        <li><strong>What SEO work is included?</strong> Expect clear page titles, descriptions, headings, indexing settings and a sitemap. Never treat a ranking promise as a deliverable.</li>
+        <li><strong>How many revision rounds are included?</strong> Ask when feedback happens, what counts as a revision and how additional scope is priced.</li>
+        <li><strong>What happens after launch?</strong> Clarify training, technical support, ongoing subscriptions and who fixes a problem later.</li>
+        <li><strong>What is the full cost and payment schedule?</strong> Separate the project fee from domains, hosting, paid tools and other subscriptions.</li>
+      </ol>
+    </> },
+    { id: "compare-proposals", title: "How to compare author website proposals", content: <>
+      <p>Put the proposals beside one another and compare the same categories: strategy, number of pages, content responsibilities, design and development, email setup, search foundations, revisions, delivery, ownership and support.</p>
+      <p>A lower price may exclude work you assumed was included. A higher price is not automatically better either. The useful question is whether the proposal solves your actual problem with a scope you understand.</p>
+      <p>If email is part of your plan, check whether the proposal includes only a signup form or also the reader resource, email platform setup and welcome messages. Our <Link to="/email-marketing-for-authors">email marketing guide for authors</Link> explains the difference.</p>
+    </> },
+    { id: "warning-signs", title: "Warning signs before you pay a deposit", content: <>
+      <ul>
+        <li>Guaranteed Google rankings, audience growth, book sales or client enquiries.</li>
+        <li>No written scope, payment schedule or explanation of what happens if the project changes.</li>
+        <li>Examples that cannot be opened, or testimonials the designer cannot verify.</li>
+        <li>Unclear ownership of your domain, content, website files or email accounts.</li>
+        <li>A proposal that never mentions mobile use, working forms or launch checks.</li>
+        <li>Pressure to buy the largest option before anyone understands your needs.</li>
+      </ul>
+      <p>A trustworthy designer should be comfortable answering practical questions. Clear answers before payment are usually a good sign of clear communication during the project.</p>
+    </> },
+    { id: "diy-or-designer", title: "Should you build it yourself or hire a designer?", content: <>
+      <p>A DIY website can be a sensible first step when your budget is limited, your content is simple and you have time to learn the tool. Hiring a designer becomes more useful when your book, services, speaking and email list need to work together, or when your current site no longer reflects the quality of your work.</p>
+      <p>You do not have to choose the most elaborate option. Start with the smallest scope that supports your next meaningful step and can grow later. Our <Link to="/author-website-cost">author website cost guide</Link> breaks down the usual price factors and our package prices.</p>
+    </> },
+    { id: "our-approach", title: "How TheHeroes Agency approaches author websites", content: <>
+      <p>We begin with your book, readers and professional goals. Then we agree the pages, content responsibilities, deliverables, payment milestones and review points in writing before the build begins.</p>
+      <p>Our <Link to="/services">author website design services</Link> cover strategy, custom design and development, mobile layouts, search foundations and optional email marketing. You can also explore <Link to="/work">live client websites and concept showcases</Link> to see how different authors need different digital homes.</p>
     </> },
   ],
 };

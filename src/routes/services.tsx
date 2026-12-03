@@ -12,13 +12,40 @@ import { revisionAnswer } from "@/lib/legal-policy";
 
 export const Route = createFileRoute("/services")({
   staticData: { sitemap: true },
-  head: () => ({ meta: [
-    { title: "Services · TheHeroes Agency · Author Studio" },
-    { name: "description", content: "Author platform development, author branding, email marketing for authors and book visibility services for nonfiction authors worldwide." },
-    { property: "og:title", content: "Services · TheHeroes Agency · Author Studio" },
-    { property: "og:description", content: "Professional platforms, stronger reader relationships and relevant book visibility for nonfiction authors." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }), component: Services,
+  head: () => ({
+    meta: [
+      { title: "Author website design services for nonfiction authors · TheHeroes Agency" },
+      { name: "description", content: "Author website design, development, branding and email marketing for nonfiction authors. Build a professional platform around your book, readers and services." },
+      { property: "og:title", content: "Author website design services for nonfiction authors · TheHeroes Agency" },
+      { property: "og:description", content: "Professional author websites, stronger reader relationships and relevant book visibility for nonfiction authors." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.theheroesagency.org/services" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          name: "Author website design for nonfiction authors",
+          serviceType: "Author website design and digital growth",
+          url: "https://www.theheroesagency.org/services",
+          description: "Custom author website design, platform development, branding, email marketing and book visibility for nonfiction authors.",
+          provider: { "@id": "https://www.theheroesagency.org/#studio" },
+          areaServed: "Worldwide",
+          audience: { "@type": "Audience", audienceType: "Nonfiction authors, speakers and consultants" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: faqs.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        },
+      ],
+    }) }],
+  }), component: Services,
 });
 const offers = agencyServices.map(service => ({ title: service.title, service: service.service, outcome: service.value, who: service.audience, included: service.items, needs: ["Approved biographies, photographs and book information", "Your audience, professional goals and existing brand assets", "Appropriate access to the accounts included in your agreed scope"] }));
 const steps = [
@@ -37,7 +64,7 @@ const faqs = [
 function Services() {
   const [selected, setSelected] = useState<string>();
   return <>
-    <PageIntro label="Services" title="Built around your work. Connected to your readers.">We help nonfiction authors internationally build professional platforms, strengthen their brands, connect with readers and improve their digital visibility.</PageIntro>
+    <PageIntro label="Author website design & digital growth" title="Author website design for nonfiction authors.">We build professional author websites around your book, readers and wider work, then connect the brand, email and visibility systems that help your platform grow.</PageIntro>
     {offers.map((offer, index) => <section key={offer.title} className="border-t">
       <div className="mx-auto grid max-w-[1500px] gap-10 px-5 py-16 md:grid-cols-[1fr_1.4fr]">
         <div><p className="font-serif text-lg text-muted-foreground">0{index + 1}</p><h2 className="mt-3 text-4xl">{offer.title}</h2><p className="mt-4 max-w-[45ch] text-lg text-muted-foreground">{offer.outcome}</p>

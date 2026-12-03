@@ -17,3 +17,6 @@
 - [x] Final refinements: live-project-only homepage review feed with bounded editorial fallback; package differentiation and live/concept preview labels
 - [x] Verify free review and project enquiry save and notify the owner; newsletter stores subscriptions; booking opens the 15-minute event; remove QA entries
 - [x] Desktop/mobile light/dark layouts, public links, lazy images, reduced motion and phone menu checked; no full accessibility or production performance audit claimed
+- [x] Find search opportunities for nonfiction authors seeking a professional website
+- [x] Strengthen search-focused content and internal links toward website enquiries
+- [x] Verify indexing files, new pages and enquiry links on desktop and mobile

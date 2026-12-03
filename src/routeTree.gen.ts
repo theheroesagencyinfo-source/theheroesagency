@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorWebsiteCostRouteImport } from './routes/author-website-cost'
 import { Route as AuthorWebsiteDesignNonfictionAuthorsRouteImport } from './routes/author-website-design-nonfiction-authors'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ChooseAuthorWebsiteDesignerRouteImport } from './routes/choose-author-website-designer'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContrastCheckRouteImport } from './routes/contrast-check'
 import { Route as CustomPackageRouteImport } from './routes/custom-package'
@@ -82,6 +83,12 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChooseAuthorWebsiteDesignerRoute =
+  ChooseAuthorWebsiteDesignerRouteImport.update({
+    id: '/choose-author-website-designer',
+    path: '/choose-author-website-designer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -246,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/author-website-cost': typeof AuthorWebsiteCostRoute
   '/author-website-design-nonfiction-authors': typeof AuthorWebsiteDesignNonfictionAuthorsRoute
   '/blog': typeof BlogRoute
+  '/choose-author-website-designer': typeof ChooseAuthorWebsiteDesignerRoute
   '/contact': typeof ContactRoute
   '/contrast-check': typeof ContrastCheckRoute
   '/custom-package': typeof CustomPackageRoute
@@ -284,6 +292,7 @@ export interface FileRoutesByTo {
   '/author-website-cost': typeof AuthorWebsiteCostRoute
   '/author-website-design-nonfiction-authors': typeof AuthorWebsiteDesignNonfictionAuthorsRoute
   '/blog': typeof BlogRoute
+  '/choose-author-website-designer': typeof ChooseAuthorWebsiteDesignerRoute
   '/contact': typeof ContactRoute
   '/contrast-check': typeof ContrastCheckRoute
   '/custom-package': typeof CustomPackageRoute
@@ -324,6 +333,7 @@ export interface FileRoutesById {
   '/author-website-cost': typeof AuthorWebsiteCostRoute
   '/author-website-design-nonfiction-authors': typeof AuthorWebsiteDesignNonfictionAuthorsRoute
   '/blog': typeof BlogRoute
+  '/choose-author-website-designer': typeof ChooseAuthorWebsiteDesignerRoute
   '/contact': typeof ContactRoute
   '/contrast-check': typeof ContrastCheckRoute
   '/custom-package': typeof CustomPackageRoute
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/author-website-cost'
     | '/author-website-design-nonfiction-authors'
     | '/blog'
+    | '/choose-author-website-designer'
     | '/contact'
     | '/contrast-check'
     | '/custom-package'
@@ -402,6 +413,7 @@ export interface FileRouteTypes {
     | '/author-website-cost'
     | '/author-website-design-nonfiction-authors'
     | '/blog'
+    | '/choose-author-website-designer'
     | '/contact'
     | '/contrast-check'
     | '/custom-package'
@@ -441,6 +453,7 @@ export interface FileRouteTypes {
     | '/author-website-cost'
     | '/author-website-design-nonfiction-authors'
     | '/blog'
+    | '/choose-author-website-designer'
     | '/contact'
     | '/contrast-check'
     | '/custom-package'
@@ -481,6 +494,7 @@ export interface RootRouteChildren {
   AuthorWebsiteCostRoute: typeof AuthorWebsiteCostRoute
   AuthorWebsiteDesignNonfictionAuthorsRoute: typeof AuthorWebsiteDesignNonfictionAuthorsRoute
   BlogRoute: typeof BlogRoute
+  ChooseAuthorWebsiteDesignerRoute: typeof ChooseAuthorWebsiteDesignerRoute
   ContactRoute: typeof ContactRoute
   ContrastCheckRoute: typeof ContrastCheckRoute
   CustomPackageRoute: typeof CustomPackageRoute
@@ -557,6 +571,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/choose-author-website-designer': {
+      id: '/choose-author-website-designer'
+      path: '/choose-author-website-designer'
+      fullPath: '/choose-author-website-designer'
+      preLoaderRoute: typeof ChooseAuthorWebsiteDesignerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -800,6 +821,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorWebsiteDesignNonfictionAuthorsRoute:
     AuthorWebsiteDesignNonfictionAuthorsRoute,
   BlogRoute: BlogRoute,
+  ChooseAuthorWebsiteDesignerRoute: ChooseAuthorWebsiteDesignerRoute,
   ContactRoute: ContactRoute,
   ContrastCheckRoute: ContrastCheckRoute,
   CustomPackageRoute: CustomPackageRoute,

@@ -6,6 +6,7 @@ import { ApprovedReviews, approvedReviewsQuery } from "@/components/approved-rev
 import { BOOKING_URL } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { agencyServices } from "@/lib/agency-services";
+import { articleSummaries } from "@/lib/articles";
 import { ProjectRating } from "@/components/project-rating";
 import danielHome from "@/assets/daniel-carter/home.png.asset.json";
 import eleanorHome from "@/assets/eleanor-whitmore/home.png.asset.json";
@@ -27,10 +28,10 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "TheHeroes Agency · Digital growth for nonfiction authors" },
-      { name: "description", content: "Author platform development, author branding and email marketing for nonfiction authors. Build your presence, connect with readers and create more opportunities." },
-      { property: "og:title", content: "TheHeroes Agency · Digital Growth for Nonfiction Authors" },
-      { property: "og:description", content: "Helping nonfiction authors build their presence, connect with readers and create more opportunities around their work." },
+      { title: "TheHeroes Agency · Author website design for nonfiction authors" },
+      { name: "description", content: "Author website design, platform development, branding and email marketing for nonfiction authors. Build your presence, connect with readers and create opportunities." },
+      { property: "og:title", content: "TheHeroes Agency · Author website design for nonfiction authors" },
+      { property: "og:description", content: "We help nonfiction authors build professional websites, connect with readers and create opportunities around their work." },
       { property: "og:image", content: assetSrc(heroLibrary) }, { name: "twitter:image", content: assetSrc(heroLibrary) },
     { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,6 +50,7 @@ const sections = [
 
 const pathSteps = ["Platform", "Audience", "Visibility"];
 const services = agencyServices.map((service, i) => ({ h: service.title, p: service.value, step: pathSteps[i] ?? "", to: "/services" as const }));
+const guides = articleSummaries.filter(article => article.category === "Author websites");
 
 const projects = [
   { to: "/projects/adam-courtenay" as const, slug: "adam-courtenay", live: true, name: "Adam Courtenay", meta: "Live author website · 6 pages", img: adamHome, p: "His books, story, speaking and coaching, for a Sydney author and journalist." },
@@ -328,6 +330,14 @@ function Home() {
           <Eyebrow>Author platforms · Reviews</Eyebrow>
           <h2 className="reveal mt-4 max-w-[820px] font-serif text-4xl md:text-6xl">Work you can explore.</h2>
           <ApprovedReviews />
+        </div>
+      </section>
+
+      {/* Search-friendly editorial resources */}
+      <section aria-labelledby="author-guides" className="border-t px-5 py-20 sm:px-[7vw]">
+        <div className="mx-auto grid max-w-[1320px] gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-[8vw]">
+          <div><Eyebrow>Author website guides</Eyebrow><h2 id="author-guides" className="mt-4 font-serif text-4xl md:text-5xl">Plan your next step with clarity.</h2><p className="mt-4 max-w-[360px] text-sm leading-relaxed text-muted-foreground">Practical guidance on designing an author website, understanding the cost and choosing the right designer.</p></div>
+          <div className="border-t border-foreground/20">{guides.map((article, index) => <article key={article.path} className="grid gap-3 border-b border-foreground/20 py-6 sm:grid-cols-[36px_1fr_auto] sm:items-start"><span className="font-serif text-lg text-primary">0{index + 1}</span><div><h3 className="font-serif text-2xl"><Link to={article.path} className="underline-offset-4 hover:underline">{article.title}</Link></h3><p className="mt-2 max-w-[600px] text-sm leading-relaxed text-muted-foreground">{article.description}</p></div><Link to={article.path} aria-label={`Read ${article.title}`} className="text-xl text-primary">↗</Link></article>)}</div>
         </div>
       </section>
 

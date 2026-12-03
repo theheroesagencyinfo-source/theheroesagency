@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 
 export type Article = {
-  path: "/author-website-design-nonfiction-authors" | "/email-marketing-for-authors" | "/author-website-cost" | "/get-found-in-ai-search-authors";
+  path:
+    | "/author-website-design-nonfiction-authors"
+    | "/email-marketing-for-authors"
+    | "/author-website-cost"
+    | "/get-found-in-ai-search-authors"
+    | "/choose-author-website-designer";
   title: string;
   description: string;
   category: string;
@@ -60,6 +65,17 @@ export const articleSummaries = [
     readingTime: "7 min read",
     keywords: ["answer engine optimization for authors", "AEO for authors", "get found in ChatGPT", "author SEO", "AI search visibility for authors"],
     intro: "Readers, event organisers and potential clients now ask AI tools questions like \u201cwho is a good speaker on leadership burnout?\u201d or \u201cwhat books explain this topic simply?\u201d. Those tools answer from websites they can read and trust. If your website is clear, consistent and easy to quote, you give them a reason to mention you.",
+  },
+  {
+    path: "/choose-author-website-designer",
+    title: "How to choose an author website designer: 10 questions to ask",
+    description: "Choose an author website designer with confidence. Compare strategy, mobile design, SEO, ownership, support and pricing with ten practical questions.",
+    category: "Author websites",
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    readingTime: "7 min read",
+    keywords: ["how to choose website designers for authors", "author website designer", "author website design services", "website designer for authors", "author website design"],
+    intro: "The right author website designer should understand more than colours and page layouts. They should understand your readers, your book and the professional opportunities you want your website to support. These ten questions help you compare proposals on the work that matters.",
   },
 ] as const;
 

@@ -126,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const SITE = "https://theheroesagency.org";
+const SITE = "https://www.theheroesagency.org";
 const SITE_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [

@@ -1,18 +1,25 @@
 # TheHeroes Agency · Author Studio
 
-> A design studio run by Mou Barrac that builds author websites, book launch funnels and email marketing for nonfiction authors. Projects take 2 to 4 weeks.
+> An international digital growth agency for nonfiction authors, founded by Mou Barrac. We build author websites, connected reader platforms, email marketing systems and book visibility campaigns. Author Starter takes 2–3 weeks, Author Growth 3–5 weeks and Author Authority 6–8 weeks after the deposit and required materials arrive.
 
 ## Key pages
-- [Services](https://theheroesagency.org/services): what the studio builds for nonfiction authors
-- [Pricing](https://theheroesagency.org/pricing): packages, add-ons and payment terms
-- [Work](https://theheroesagency.org/work): author website showcases
-- [About](https://theheroesagency.org/about): Mou Barrac and how the studio works
-- [Contact](https://theheroesagency.org/contact): email info@theheroesagency.org or book a 15-minute call
-- [Blog](https://theheroesagency.org/blog): guides on author websites and email marketing
-- [How much does an author website cost?](https://www.theheroesagency.org/author-website-cost): 2026 price guide with package prices
-- [How authors get found in AI search](https://www.theheroesagency.org/get-found-in-ai-search-authors): answer engine optimization for authors
+- [Services](https://www.theheroesagency.org/services): author website design, platform development, email marketing and book visibility
+- [Pricing](https://www.theheroesagency.org/pricing): Author Starter ($700 USD), Author Growth ($2,000 USD), Author Authority ($5,400 USD), individual services and payment terms
+- [Case studies](https://www.theheroesagency.org/work): live client websites and clearly labelled concept design showcases
+- [About](https://www.theheroesagency.org/about): Mou Barrac, the agency's approach and what clients can expect
+- [Contact](https://www.theheroesagency.org/contact): email info@theheroesagency.org or book a 15-minute call
+- [Blog](https://www.theheroesagency.org/blog): practical guides on author websites, email marketing and discoverability
 
-## Policies
-- [Terms](https://theheroesagency.org/terms)
-- [Privacy](https://theheroesagency.org/privacy)
-- [Refund policy](https://theheroesagency.org/refund-policy)
+## Author website guides
+- [Author website design for nonfiction authors](https://www.theheroesagency.org/author-website-design-nonfiction-authors): essential pages, reader journeys, enquiry paths and a practical checklist
+- [How much does an author website cost?](https://www.theheroesagency.org/author-website-cost): price factors, package prices, ongoing costs and choosing the right level
+- [How to choose an author website designer](https://www.theheroesagency.org/choose-author-website-designer): ten questions to ask, what a proposal should include and warning signs to avoid
+- [Email marketing for authors](https://www.theheroesagency.org/email-marketing-for-authors): reader resources, email lists, welcome sequences and service enquiries
+- [How authors get found in AI search](https://www.theheroesagency.org/get-found-in-ai-search-authors): clear answers, structured information and AI crawler access
+
+## Contact and policies
+- Public email: info@theheroesagency.org
+- Booking: https://calendly.com/theheroesagency-info/30min (15-minute meeting)
+- [Terms](https://www.theheroesagency.org/terms)
+- [Privacy](https://www.theheroesagency.org/privacy)
+- [Refund policy](https://www.theheroesagency.org/refund-policy)
