@@ -1,9 +1,9 @@
 # TheHeroes Agency · Author Studio
 
-> An international digital growth agency for nonfiction authors, founded by Mou Barrac. We build author websites, connected reader platforms, email marketing systems and book visibility campaigns. Author Starter takes 2–3 weeks, Author Growth 3–5 weeks and Author Authority 6–8 weeks after the deposit and required materials arrive.
+> An international digital growth agency for nonfiction authors, founded by Mou Barrac. We build author websites, connected reader platforms, email marketing systems, social media management and book visibility campaigns. Author Starter takes 2–3 weeks, Author Growth 3–5 weeks and Author Authority 6–8 weeks after the deposit and required materials arrive.
 
 ## Key pages
-- [Services](https://www.theheroesagency.org/services): author website design, platform development, email marketing and book visibility
+- [Services](https://www.theheroesagency.org/services): author website design, platform development, email marketing, social media management and book visibility
 - [Pricing](https://www.theheroesagency.org/pricing): Author Starter ($700 USD), Author Growth ($2,000 USD), Author Authority ($5,400 USD), individual services and payment terms
 - [Case studies](https://www.theheroesagency.org/work): live client websites and clearly labelled concept design showcases
 - [About](https://www.theheroesagency.org/about): Mou Barrac, the agency's approach and what clients can expect
@@ -16,6 +16,11 @@
 - [How to choose an author website designer](https://www.theheroesagency.org/choose-author-website-designer): ten questions to ask, what a proposal should include and warning signs to avoid
 - [Email marketing for authors](https://www.theheroesagency.org/email-marketing-for-authors): reader resources, email lists, welcome sequences and service enquiries
 - [How authors get found in AI search](https://www.theheroesagency.org/get-found-in-ai-search-authors): clear answers, structured information and AI crawler access
+
+## Social media management
+- Service 02, Audience growth & engagement: social content planning, publishing and community engagement alongside newsletter and email systems.
+- Service 03, Book visibility & promotion: campaign-based social content calendars, publishing and audience engagement for an agreed book promotion campaign.
+- Social media management is quoted to the agreed scope. Website package prices and deliverables remain unchanged.
 
 ## Contact and policies
 - Public email: info@theheroesagency.org

@@ -15,9 +15,9 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Author website design services for nonfiction authors · TheHeroes Agency" },
-      { name: "description", content: "Author website design, development, branding and email marketing for nonfiction authors. Build a professional platform around your book, readers and services." },
+      { name: "description", content: "Author website design, email marketing, social media management and book promotion for nonfiction authors. Build a connected platform around your work." },
       { property: "og:title", content: "Author website design services for nonfiction authors · TheHeroes Agency" },
-      { property: "og:description", content: "Professional author websites, stronger reader relationships and relevant book visibility for nonfiction authors." },
+      { property: "og:description", content: "Professional author websites, email marketing, social media management and book visibility for nonfiction authors." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.theheroesagency.org/services" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/services")({
           name: "Author website design for nonfiction authors",
           serviceType: "Author website design and digital growth",
           url: "https://www.theheroesagency.org/services",
-          description: "Custom author website design, platform development, branding, email marketing and book visibility for nonfiction authors.",
+          description: "Custom author website design, platform development, branding, email marketing, social media management and book visibility for nonfiction authors.",
           provider: { "@id": "https://www.theheroesagency.org/#studio" },
           areaServed: "Worldwide",
           audience: { "@type": "Audience", audienceType: "Nonfiction authors, speakers and consultants" },
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/services")({
     }) }],
   }), component: Services,
 });
-const offers = agencyServices.map(service => ({ title: service.title, service: service.service, outcome: service.value, who: service.audience, included: service.items, needs: ["Approved biographies, photographs and book information", "Your audience, professional goals and existing brand assets", "Appropriate access to the accounts included in your agreed scope"] }));
+const offers = agencyServices.map(service => ({ title: service.title, service: service.service, outcome: service.value, who: service.audience, included: service.items, needs: ["Approved biographies, photographs and book information", "Your audience, professional goals and existing brand assets", "Your social media channels and approved content, where management is included", "Appropriate access to the accounts included in your agreed scope"] }));
 const steps = [
   { title: "Free review", text: "We start with your book and your current author site." },
   { title: "Scoping call", text: "We agree on the right service, deliverables, and timeline." },
@@ -64,7 +64,7 @@ const faqs = [
 function Services() {
   const [selected, setSelected] = useState<string>();
   return <>
-    <PageIntro label="Author website design & digital growth" title="Author website design for nonfiction authors.">We build professional author websites around your book, readers and wider work, then connect the brand, email and visibility systems that help your platform grow.</PageIntro>
+    <PageIntro label="Author website design & digital growth" title="Author website design for nonfiction authors.">We build professional author websites around your book, readers and wider work, then connect branding, email marketing, social media management and book visibility around your goals.</PageIntro>
     {offers.map((offer, index) => <section key={offer.title} className="border-t">
       <div className="mx-auto grid max-w-[1500px] gap-10 px-5 py-16 md:grid-cols-[1fr_1.4fr]">
         <div><p className="font-serif text-lg text-muted-foreground">0{index + 1}</p><h2 className="mt-3 text-4xl">{offer.title}</h2><p className="mt-4 max-w-[45ch] text-lg text-muted-foreground">{offer.outcome}</p>

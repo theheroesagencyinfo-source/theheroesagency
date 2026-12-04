@@ -29,7 +29,7 @@ const beliefs = [
 const pillars = [
   { title: "Author platform development", text: "We create professional digital platforms that showcase your books, communicate your expertise and give readers and professional contacts a place to connect with you.", icon: PanelsTopLeft },
   { title: "Audience growth & engagement", text: "We help authors develop direct relationships through newsletters, email marketing, automated welcome sequences, social media management and reader engagement strategies.", icon: Mail },
-  { title: "Book visibility & promotion", text: "We develop digital strategies, social media campaigns and promotional activity that improve online visibility and create relevant opportunities for your publications.", icon: Megaphone },
+  { title: "Book visibility & promotion", text: "We combine digital strategy, campaign-based social media management and promotional activity to improve online visibility and create relevant opportunities for your publications.", icon: Megaphone },
 ];
 const approach = [
   ["Understand before we build.", "We take time to understand your work, audience, goals and the opportunities you want to create."],
@@ -56,7 +56,7 @@ function About() {
           <p>At TheHeroes Agency, we help nonfiction authors build their digital presence, connect with readers and create more opportunities around their books, knowledge and expertise.</p>
         </div>
         <div className="max-w-[50ch] md:border-l md:pl-8">
-          <p className="font-serif text-2xl leading-snug">We bring together website development, author branding, email marketing and digital growth strategies to help authors turn their work into a stronger professional presence.</p>
+          <p className="font-serif text-2xl leading-snug">We bring together website development, author branding, email marketing, social media management and digital growth strategies to help authors turn their work into a stronger professional presence.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="studio" size="studio"><Link to="/services">Explore our services</Link></Button>
             <Button asChild variant="studioOutline" size="studio"><Link to="/pricing" hash="packages">View our packages</Link></Button>

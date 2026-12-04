@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contact")({
   validateSearch: (search) => z.object({ service: z.enum(serviceOptions).catch("not sure yet").optional() }).parse(search),
   head: () => ({ meta: [
     { title: "Discuss your author project · TheHeroes Agency · Author Studio" },
-    { name: "description", content: "Contact TheHeroes Agency about author website design, email marketing, author branding and book visibility. Tell us your goals and budget." },
+    { name: "description", content: "Contact TheHeroes Agency about author website design, email marketing, social media management and book visibility. Tell us your goals and budget." },
     { property: "og:title", content: "Discuss your author project · TheHeroes Agency · Author Studio" },
     { property: "og:description", content: "Discuss your nonfiction author platform, reader relationships and digital visibility with Mou Barrac." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
@@ -25,7 +25,7 @@ const next = [
 function Contact() {
   const { service } = Route.useSearch();
   return <>
-    <PageIntro label="Contact" title="Let’s discuss your next chapter.">Tell us about your nonfiction work and what you need: a professional platform, stronger reader relationships or greater book visibility.</PageIntro>
+    <PageIntro label="Contact" title="Let’s discuss your next chapter.">Tell us about your nonfiction work and what you need: a professional platform, stronger reader relationships, social media management or greater book visibility.</PageIntro>
     <section id="inquiry" className="scroll-mt-36 border-t"><div className="mx-auto grid max-w-[1500px] gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr]">
       <ReviewForm mode="quote" selectedService={service} />
       <aside className="md:border-l md:pl-12"><h2 className="text-3xl">Let's talk about your book.</h2><dl className="mt-8 space-y-6"><div><dt className="text-sm text-muted-foreground">Email</dt><dd className="mt-2 break-words text-lg"><a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-foreground">{CONTACT_EMAIL}</a></dd></div><div><dt className="text-sm text-muted-foreground">Response time</dt><dd className="mt-2">Under 12 hours</dd></div></dl>
