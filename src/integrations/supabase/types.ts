@@ -30,6 +30,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string
           book_cover_url?: string | null
@@ -68,6 +69,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -96,6 +98,7 @@ export type Database = {
           status: string
           wants_call: boolean
         }
+        ComputedFields: never
         Insert: {
           addons?: string[]
           book: string
@@ -138,6 +141,7 @@ export type Database = {
           referred_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -168,6 +172,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -208,6 +213,7 @@ export type Database = {
           order_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_path?: string | null
@@ -250,6 +256,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string
           id?: string
@@ -288,6 +295,7 @@ export type Database = {
           project: string
           rating: number
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           comment: string
@@ -316,6 +324,7 @@ export type Database = {
           order_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done?: boolean
@@ -346,6 +355,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -373,6 +383,7 @@ export type Database = {
           referrer_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string
           approved?: boolean
@@ -416,6 +427,7 @@ export type Database = {
           service: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           book: string
           budget?: string
@@ -450,6 +462,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           created_at?: string
@@ -473,6 +486,7 @@ export type Database = {
           tier_level: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           reason: string
@@ -493,6 +507,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -511,7 +526,10 @@ export type Database = {
     }
     Functions: {
       apply_referral_code: { Args: { p_code: string }; Returns: boolean }
-      current_verified_email: { Args: never; Returns: string }
+      current_verified_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -519,11 +537,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      my_referral_stats: { Args: never; Returns: Json }
-      new_referral_code: { Args: never; Returns: string }
+      my_referral_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      new_referral_code: { Args: Record<PropertyKey, never>; Returns: string }
       owns_order: { Args: { _order_id: string }; Returns: boolean }
       referral_leaderboard: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string
           created_at: string

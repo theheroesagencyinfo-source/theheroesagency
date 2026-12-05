@@ -148,6 +148,13 @@
       "when": 1795748080228,
       "tag": "0020_verified_email_order_ownership",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796489257318,
+      "tag": "0021_allow_social_media_management_requests",
+      "breakpoints": true
     }
   ]
 }
