@@ -25,6 +25,12 @@ describe("new author packages", () => {
   it("limits Authority to twelve pages and a five-email welcome", () => {
     expect(packages.find(pkg => pkg.slug === "author-authority")).toMatchObject({ pages: 12, welcomeEmails: 5 });
   });
+  it("includes social media management in Growth and Authority, while Starter keeps social integration", () => {
+    expect(packages.find(pkg => pkg.slug === "author-growth")?.items).toContain("Social media management");
+    expect(packages.find(pkg => pkg.slug === "author-authority")?.items).toContain("Social media management");
+    expect(packages.find(pkg => pkg.slug === "author-starter")?.items).toContain("Social media integration");
+    expect(packages.find(pkg => pkg.slug === "author-starter")?.items).not.toContain("Social media management");
+  });
   it("includes thirty days of technical support for Authority", () => {
     expect(packages.find(pkg => pkg.slug === "author-authority")?.supportDays).toBe(30);
   });

@@ -130,8 +130,8 @@ export const costArticle: Article = {
     { id: "our-packages", title: "What TheHeroes Agency author websites cost", content: <>
       <ul>
         <li><strong>Author Starter, {starter}:</strong> a custom author website with home, book, about and contact pages, mobile design, social links and basic SEO. Best for a first book or a clean professional presence.</li>
-        <li><strong>Author Growth, {growth}:</strong> everything in Starter plus up to 8 pages, newsletter setup, a 3-email welcome sequence and analytics. Best for authors who want readers to stay in touch.</li>
-        <li><strong>Author Authority, {authority}:</strong> up to 12 pages, brand positioning, advanced email automation, a 5-email sequence, lead capture, SEO strategy and 30 days of support. Best for authors who coach, consult or speak.</li>
+        <li><strong>Author Growth, {growth}:</strong> everything in Starter plus up to 8 pages, newsletter setup, a 3-email welcome sequence, social media management and analytics. Best for authors who want readers to stay in touch.</li>
+        <li><strong>Author Authority, {authority}:</strong> up to 12 pages, brand positioning, advanced email automation, a 5-email sequence, lead capture, SEO strategy, social media management and 30 days of support. Best for authors who coach, consult or speak.</li>
       </ul>
       <p>Payments are split so you never pay everything up front. See the full breakdown on our <Link to="/pricing">pricing page</Link>.</p>
     </> },
