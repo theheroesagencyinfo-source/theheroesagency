@@ -47,6 +47,18 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function preventSharedHtmlCaching(response: Response): Response {
+  if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", "private, no-store");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const blocked = countryAccessResponse(request);
@@ -65,7 +77,8 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalizedResponse = await normalizeCatastrophicSsrResponse(response);
+      return preventSharedHtmlCaching(normalizedResponse);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

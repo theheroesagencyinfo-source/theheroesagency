@@ -29,6 +29,16 @@ describe("country access", () => {
     expect(nextFetch).toHaveBeenCalledOnce();
   });
 
+  it("prevents shared caching of rendered HTML so each visit reaches the country gate", async () => {
+    nextFetch.mockResolvedValueOnce(new Response("<html>Allowed</html>", {
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" },
+    }));
+
+    const response = await server.fetch(requestFrom("GB"), {}, {});
+
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+  });
+
   it("keeps access open when hosting has no country metadata", () => {
     expect(countryAccessResponse(requestFrom())).toBeNull();
   });

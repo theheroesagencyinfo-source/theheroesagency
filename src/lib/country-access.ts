@@ -21,9 +21,9 @@ export function countryAccessResponse(request: Request): Response | null {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Error</title>
+    <title>Page not found</title>
   </head>
-  <body><main><h1>Error</h1><p>This page could not be loaded.</p></main></body>
+  <body><main><h1>Page not found</h1><p>The page you’re looking for could not be found.</p></main></body>
 </html>`, {
     status: 404,
     headers: {
