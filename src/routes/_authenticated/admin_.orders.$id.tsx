@@ -104,7 +104,7 @@ function Manage() {
     </div>
     {p?.order && <div className="mt-12 grid gap-6 border-t pt-8 xl:grid-cols-[220px_1.4fr_1fr]">
       <CoverUpload order={p.order} onChange={reload} />
-      <ProjectWorkspace orderId={p.order.id} />
+      <ProjectWorkspace orderId={p.order.id} studio />
       <ProjectMessages orderId={p.order.id} studio />
     </div>}
     <Dialog open={editing !== null} onOpenChange={open => { if (!open) setEditing(null); }}><DialogContent className="portal"><DialogTitle>Edit {editing?.kind === "task" ? "task" : "page"}</DialogTitle><DialogDescription>Update the details shared with this client.</DialogDescription>{editing && <form onSubmit={saveEdit} className="grid gap-4"><label className="grid gap-2 text-sm">Title<input required maxLength={200} className={inputClass} value={editing.title} onChange={e => setEditing({...editing,title:e.target.value})} /></label>{editing.kind === "page" && <label className="grid gap-2 text-sm">URL<input required type="url" className={inputClass} value={editing.url} onChange={e => setEditing({...editing,url:e.target.value})} /></label>}<Button variant="studio" type="submit">Save changes</Button></form>}</DialogContent></Dialog>

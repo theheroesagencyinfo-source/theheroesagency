@@ -3,7 +3,7 @@ import { Check, ImagePlus, Send, Loader2, Compass, PenLine, Palette, Paperclip, 
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { coverUrls, type Order } from "@/lib/client-projects";
+import { coverUrls, openProjectFile, SIGNED_URL_SECONDS, type Order } from "@/lib/client-projects";
 import type { Database } from "@/integrations/supabase/types";
 
 type Note = Database["public"]["Tables"]["project_notes"]["Row"];
@@ -45,7 +45,7 @@ export function CoverUpload({ order, onChange }: { order: Order; onChange: () =>
   </div>;
 }
 
-export function ProjectWorkspace({ orderId }: { orderId: string }) {
+export function ProjectWorkspace({ orderId, studio = false }: { orderId: string; studio?: boolean }) {
   const [notes, setNotes] = useState<Record<string, Note>>({});
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [tab, setTab] = useState<(typeof SECTIONS)[number]["key"]>("strategy");
@@ -91,7 +91,7 @@ export function ProjectWorkspace({ orderId }: { orderId: string }) {
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <Button type="button" variant="studio" className="rounded-sm" disabled={saving || !dirty} onClick={() => save()}>{saving ? "Saving…" : "Save notes"}</Button>
         <Button type="button" variant="studioOutline" className="rounded-sm" disabled={saving || !(draft[tab] ?? "").trim() || n?.status === "in_review"} onClick={() => save("in_review")}>Send for review</Button>
-        {n?.status === "in_review" && <Button type="button" variant="ghost" className="rounded-sm" disabled={saving} onClick={() => save("approved")}>Mark approved</Button>}
+        {studio && n?.status === "in_review" && <Button type="button" variant="ghost" className="rounded-sm" disabled={saving} onClick={() => save("approved")}>Mark approved</Button>}
         <span className="text-xs text-muted-foreground">{n ? `Last saved ${new Date(n.updated_at).toLocaleString()}` : "Not saved yet"}{dirty ? " · unsaved changes" : ""}</span>
       </div>
     </div>}
@@ -111,7 +111,7 @@ export function ProjectMessages({ orderId, studio = false }: { orderId: string; 
     if (error) { toast.error(error.message); return; }
     const rows = data ?? []; setMsgs(rows);
     const paths = rows.flatMap(m => m.attachment_path ? [m.attachment_path] : []);
-    if (paths.length) { const { data: s } = await supabase.storage.from("project-files").createSignedUrls(paths, 3600); setUrls(Object.fromEntries((s ?? []).flatMap(x => x.path && x.signedUrl ? [[x.path, x.signedUrl]] : []))); }
+    if (paths.length) { const { data: s } = await supabase.storage.from("project-files").createSignedUrls(paths, SIGNED_URL_SECONDS); setUrls(Object.fromEntries((s ?? []).flatMap(x => x.path && x.signedUrl ? [[x.path, x.signedUrl]] : []))); }
   }
   useEffect(() => { load(); const t = setInterval(load, 20000); return () => clearInterval(t); }, [orderId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [msgs?.length]);
@@ -146,8 +146,8 @@ export function ProjectMessages({ orderId, studio = false }: { orderId: string; 
         return <li key={m.id} className={`min-w-0 max-w-[85%] rounded-lg px-4 py-3 shadow-sm ${mine ? "justify-self-end rounded-br-none" : "justify-self-start rounded-bl-none"} ${m.from_studio ? "bg-[var(--portal-navy)] text-pitch-foreground" : "bg-primary text-primary-foreground"}`}>
           <p className={`text-xs font-medium ${m.from_studio ? "text-medal-gold" : "opacity-85"}`}>{m.from_studio ? "Mou · TheHeroes Agency" : studio ? "Client" : "You"} <span className="font-normal opacity-80">· {new Date(m.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</span></p>
           {m.body && <p className="mt-1 whitespace-pre-wrap break-words">{m.body}</p>}
-          {m.attachment_path && (img && u ? <a href={u} target="_blank" rel="noopener noreferrer" className="mt-2 block"><img src={u} alt={m.attachment_name ?? "Shared image"} loading="lazy" className="max-h-64 max-w-full rounded-sm object-contain" /></a>
-            : <a href={u} target="_blank" rel="noopener noreferrer" className="mt-2 flex min-w-0 items-center gap-2 rounded-sm bg-background/15 px-3 py-2 text-sm underline-offset-4 hover:underline"><Paperclip aria-hidden className="h-4 w-4 shrink-0" /><span className="truncate">{m.attachment_name ?? "Attachment"}</span></a>)}
+          {m.attachment_path && (img && u ? <button type="button" onClick={() => openProjectFile(m.attachment_path!)} aria-label={`Open ${m.attachment_name ?? "shared image"}`} className="mt-2 block"><img src={u} alt={m.attachment_name ?? "Shared image"} loading="lazy" className="max-h-64 max-w-full rounded-sm object-contain" /></button>
+            : <button type="button" onClick={() => openProjectFile(m.attachment_path!)} className="mt-2 flex min-w-0 items-center gap-2 rounded-sm bg-background/15 px-3 py-2 text-left text-sm underline-offset-4 hover:underline"><Paperclip aria-hidden className="h-4 w-4 shrink-0" /><span className="truncate">{m.attachment_name ?? "Attachment"}</span></button>)}
         </li>; })}
     </ol>
     <form onSubmit={send} className="mt-4 grid gap-2">

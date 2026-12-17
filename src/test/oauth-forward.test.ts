@@ -12,4 +12,10 @@ describe("Google sign-in start on the custom domain", () => {
     expect(loc.searchParams.get("redirect_uri")).toBe("https://www.theheroesagency.org/auth");
     expect(loc.searchParams.get("project_id")).toBe("lovp_3py0r2nv2k88ft4qdte4bvspfn");
   });
+
+  it("refuses to send sign-in back to another website", async () => {
+    const res = await server.fetch(new Request("https://www.theheroesagency.org/~oauth/initiate?provider=google&redirect_uri=https%3A%2F%2Fevil.example%2Fsteal"), {}, {});
+    expect(res.status).toBe(400);
+    expect(res.headers.get("location")).toBeNull();
+  });
 });

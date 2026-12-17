@@ -6,6 +6,22 @@ import { countryAccessResponse } from "./lib/country-access";
 
 const OAUTH_PROJECT_ID = "lovp_3py0r2nv2k88ft4qdte4bvspfn";
 
+const OAUTH_RETURN_ORIGINS = new Set([
+  "https://www.theheroesagency.org",
+  "https://theheroesagency.org",
+  "https://theheroesagency.lovable.app",
+]);
+
+/** Sign-in may only return to this site, never to an address a caller supplies. */
+export function isAllowedOAuthReturn(redirect: string, requestOrigin: string): boolean {
+  try {
+    const origin = new URL(redirect).origin;
+    return origin === requestOrigin || OAUTH_RETURN_ORIGINS.has(origin);
+  } catch {
+    return false;
+  }
+}
+
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
@@ -68,6 +84,10 @@ export default {
     // but other hosts (the custom domain) reach this worker, so forward it to the broker.
     const url = new URL(request.url);
     if (url.pathname === "/~oauth/initiate") {
+      const redirect = url.searchParams.get("redirect_uri");
+      if (redirect !== null && !isAllowedOAuthReturn(redirect, url.origin)) {
+        return new Response("Invalid redirect", { status: 400, headers: { "cache-control": "no-store" } });
+      }
       const target = new URL("https://oauth.lovable.app/initiate");
       url.searchParams.forEach((v, k) => target.searchParams.set(k, v));
       target.searchParams.set("project_id", OAUTH_PROJECT_ID);

@@ -30,6 +30,8 @@ export function AdminReferrals() {
   const [overrides, setOverrides] = useState<Override[]>([]);
   const [err, setErr] = useState("");
   const [origin, setOrigin] = useState("");
+  const [me, setMe] = useState<string | null>(null);
+  useEffect(() => { supabase.auth.getUser().then(({ data }) => setMe(data.user?.id ?? null)); }, []);
   const [open, setOpen] = useState<string | null>(null);
   const [filter, setFilter] = useState("all");
   async function load() {
@@ -72,7 +74,7 @@ export function AdminReferrals() {
     if (error) toast.error(error.message); else { toast.success("Tier overridden"); load(); }
   }
   async function cover(path: string) {
-    const { data } = await supabase.storage.from("book-covers").createSignedUrl(path, 300);
+    const { data } = await supabase.storage.from("book-covers").createSignedUrl(path, 60);
     if (data) window.open(data.signedUrl, "_blank", "noopener");
   }
 
@@ -162,7 +164,7 @@ export function AdminReferrals() {
           <td className={`${th} font-semibold`}>{c.tier.converted}</td>
           <td className={`${th} font-mono text-xs`}>{origin && referralLink(origin, c.referral_code)}</td>
           <td className={th}>{c.tier.level.discount ? `$${c.tier.level.discount}` : "—"}</td>
-          <td className={th}><Button size="sm" variant="studioOutline" onClick={() => override(c.user_id)}>Override tier</Button></td></tr>)}</tbody></table></div>
+          <td className={th}>{c.user_id === me ? <span className="text-xs text-muted-foreground">Your account</span> : <Button size="sm" variant="studioOutline" onClick={() => override(c.user_id)}>Override tier</Button>}</td></tr>)}</tbody></table></div>
       <ul className="mt-4 flex flex-wrap gap-3">{LEVELS.map(l => <li key={l.level} className="flex items-center gap-2 rounded-full border py-1 pl-1 pr-4 text-sm"><LoyaltyBadge level={l} size="sm" />{l.title} <span className="font-semibold">{clients.filter(c => c.tier.level.level === l.level).length}</span></li>)}</ul>
     </section>
 
